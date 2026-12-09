@@ -1,45 +1,34 @@
-const template = document.createElement('template');
+const styles = `
+  :host {
+    display: inline-block;
+    width: 120px;
+    height: 120px;
+  }
 
-template.innerHTML = `
-  <style>
-    :host {
-      display: inline-block;
-      inline-size: var(--progress-size, 120px);
-      aspect-ratio: 1;
-    }
+  :host([hidden]) {
+    display: none;
+  }
 
-    :host([hidden]) {
-      display: none;
-    }
+  .ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    mask-image: radial-gradient(
+      circle closest-side,
+      transparent calc(100% - 10px),
+      black calc(100% - 9px),
+      black calc(100% - 1px),
+      transparent 100%
+    );
+  }
 
-    .ring {
-      inline-size: 100%;
-      block-size: 100%;
-      border-radius: 50%;
-      background: conic-gradient(
-        var(--progress-color, #005bff) var(--fill),
-        var(--progress-track, #eaf0f3) 0
-      );
-      mask-image: radial-gradient(
-        circle closest-side,
-        transparent calc(100% - var(--progress-thickness, 10px)),
-        black calc(100% - var(--progress-thickness, 10px) + 1px),
-        black calc(100% - 1px),
-        transparent 100%
-      );
-    }
+  :host([animated]) .ring {
+    animation: rotate 1.4s linear infinite;
+  }
 
-    @media (prefers-reduced-motion: no-preference) {
-      :host([animated]) .ring {
-        animation: rotate var(--progress-period, 1.4s) linear infinite;
-      }
-    }
-
-    @keyframes rotate {
-      to { transform: rotate(1turn); }
-    }
-  </style>
-  <div class="ring" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+  @keyframes rotate {
+    to { transform: rotate(1turn); }
+  }
 `;
 
 class CircleProgress extends HTMLElement {
@@ -49,9 +38,18 @@ class CircleProgress extends HTMLElement {
 
   constructor() {
     super();
-    const root = this.attachShadow({ mode: 'open' });
-    root.append(template.content.cloneNode(true));
-    this.#ring = root.querySelector('.ring');
+
+    const style = document.createElement('style');
+    style.textContent = styles;
+
+    this.#ring = document.createElement('div');
+    this.#ring.className = 'ring';
+    this.#ring.setAttribute('role', 'progressbar');
+    this.#ring.setAttribute('aria-valuemin', '0');
+    this.#ring.setAttribute('aria-valuemax', '100');
+
+    const shadow = this.attachShadow({ mode: 'open' });
+    shadow.append(style, this.#ring);
     this.#render();
   }
 
@@ -80,7 +78,7 @@ class CircleProgress extends HTMLElement {
 
   #render() {
     const value = this.value;
-    this.#ring.style.setProperty('--fill', `${value}%`);
+    this.#ring.style.backgroundImage = `conic-gradient(#005bff ${value}%, #eaf0f3 0)`;
     this.#ring.setAttribute('aria-valuenow', value);
     this.#ring.setAttribute('aria-label', this.getAttribute('label') || 'Progress');
   }
