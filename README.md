@@ -12,7 +12,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Подключение компонента
 
-Скопируйте `circle-progress.js` и подключите его как модуль.
+Скопируйте `circle-progress.js` и `circle-progress.css` в одну папку. Подключите JavaScript как модуль. Он загрузит стили компонента.
 
 ```html
 <script type="module" src="./circle-progress.js"></script>

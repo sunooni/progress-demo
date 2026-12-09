@@ -1,36 +1,3 @@
-const styles = `
-  :host {
-    display: inline-block;
-    width: 120px;
-    height: 120px;
-  }
-
-  :host([hidden]) {
-    display: none;
-  }
-
-  .ring {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    mask-image: radial-gradient(
-      circle closest-side,
-      transparent calc(100% - 10px),
-      black calc(100% - 9px),
-      black calc(100% - 1px),
-      transparent 100%
-    );
-  }
-
-  :host([animated]) .ring {
-    animation: rotate 1.4s linear infinite;
-  }
-
-  @keyframes rotate {
-    to { transform: rotate(1turn); }
-  }
-`;
-
 class CircleProgress extends HTMLElement {
   static observedAttributes = ['value', 'label'];
 
@@ -39,8 +6,9 @@ class CircleProgress extends HTMLElement {
   constructor() {
     super();
 
-    const style = document.createElement('style');
-    style.textContent = styles;
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = new URL('./circle-progress.css', import.meta.url).href;
 
     this.#ring = document.createElement('div');
     this.#ring.className = 'ring';
@@ -49,7 +17,7 @@ class CircleProgress extends HTMLElement {
     this.#ring.setAttribute('aria-valuemax', '100');
 
     const shadow = this.attachShadow({ mode: 'open' });
-    shadow.append(style, this.#ring);
+    shadow.append(stylesheet, this.#ring);
     this.#render();
   }
 
