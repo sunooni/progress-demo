@@ -6,12 +6,13 @@ const animateInput = document.querySelector('#animate');
 const hideInput = document.querySelector('#hide');
 
 valueInput.addEventListener('input', () => {
-  const text = valueInput.value.trim();
+  const text = valueInput.value.trim().replace(',', '.');
+  const isDecimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text);
+  if (!isDecimal) return;
 
-  if (/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(text)) {
-    const number = Number(text.replace(',', '.'));
-
-    if (Number.isFinite(number)) progress.value = number;
+  const value = Number(text);
+  if (Number.isFinite(value)) {
+    progress.value = value;
   }
 });
 

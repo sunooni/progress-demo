@@ -33,10 +33,6 @@ template.innerHTML = `
       :host([animated]) .ring {
         animation: rotate var(--progress-period, 1.4s) linear infinite;
       }
-
-      :host([hidden]) .ring {
-        animation-play-state: paused;
-      }
     }
 
     @keyframes rotate {
@@ -61,7 +57,9 @@ class CircleProgress extends HTMLElement {
 
   get value() {
     const number = Number(this.getAttribute('value'));
-    return Number.isFinite(number) ? Math.min(100, Math.max(0, number)) : 0;
+    if (!Number.isFinite(number)) return 0;
+
+    return Math.min(100, Math.max(0, number));
   }
 
   set value(number) {

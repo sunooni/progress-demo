@@ -15,12 +15,11 @@ body {
 .demo {
   position: relative;
   display: grid;
-  grid-template-rows: 1fr 1fr;
-  min-block-size: 100vh;
-  min-block-size: 100dvh;
-  max-inline-size: 56rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 56rem;
   margin-inline: auto;
-  padding: clamp(3.5rem, 11.27dvh, 4rem) 1.25rem clamp(1.25rem, 16.2dvh, 5.75rem);
+  padding: 4rem 1.25rem clamp(3rem, 16dvh, 6rem);
 }
 
 h1 {
@@ -30,9 +29,13 @@ h1 {
   font: inherit;
 }
 
-.preview,
-.controls {
-  place-self: center;
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-auto-rows: 1fr;
+  place-items: center;
+  width: min(100%, 28rem);
+  margin-inline: auto;
 }
 
 .preview {
@@ -98,11 +101,4 @@ h1 {
 .switch:checked {
   justify-items: end;
   background: #005bff;
-}
-
-@media (orientation: landscape) and (min-width: 24rem) {
-  .demo {
-    grid-template: 1fr / 1fr 1fr;
-    padding: 3rem clamp(1.25rem, 14.8vw, 5.25rem) 3rem clamp(1.25rem, 11.27vw, 4rem);
-  }
 }
