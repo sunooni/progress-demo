@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Progress</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./demo.js"></script>
+  </head>
+  <body>
+    <main class="demo">
+      <h1>Progress</h1>
+
+      <div class="preview">
+        <circle-progress value="75" label="Progress"></circle-progress>
+      </div>
+
+      <div class="controls">
+        <label class="control">
+          <input id="value" type="text" inputmode="decimal" value="75" autocomplete="off">
+          <span>Value</span>
+        </label>
+        <label class="control">
+          <input id="animate" class="switch" type="checkbox" role="switch">
+          <span>Animate</span>
+        </label>
+        <label class="control">
+          <input id="hide" class="switch" type="checkbox" role="switch">
+          <span>Hide</span>
+        </label>
+      </div>
+    </main>
+  </body>
+</html>

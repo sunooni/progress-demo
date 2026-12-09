@@ -1,0 +1,108 @@
+:root {
+  color: #141414;
+  background: #fff;
+  font: 1rem/1.35 Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.demo {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  max-inline-size: 56rem;
+  margin-inline: auto;
+  padding: clamp(3.5rem, 11.27dvh, 4rem) 1.25rem clamp(1.25rem, 16.2dvh, 5.75rem);
+}
+
+h1 {
+  position: absolute;
+  inset: 1.25rem auto auto 1.25rem;
+  margin: 0;
+  font: inherit;
+}
+
+.preview,
+.controls {
+  place-self: center;
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  inline-size: 120px;
+  block-size: 120px;
+}
+
+.controls {
+  inline-size: 8.75rem;
+}
+
+.control {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  align-items: center;
+  gap: 1.375rem;
+  min-block-size: 2.5rem;
+  cursor: pointer;
+}
+
+.control input {
+  inline-size: 100%;
+  block-size: 1.75rem;
+  margin: 0;
+  border-radius: 1rem;
+  font: inherit;
+}
+
+.control input:focus-visible {
+  outline: 2px solid #005bff;
+  outline-offset: 3px;
+}
+
+#value {
+  border: 1px solid currentColor;
+  padding-inline: 0.125rem;
+  background: #fff;
+  color: inherit;
+  text-align: center;
+}
+
+.switch {
+  appearance: none;
+  display: grid;
+  justify-items: start;
+  align-items: center;
+  border: 0;
+  padding: 2px;
+  background: #dce3ed;
+  cursor: pointer;
+}
+
+.switch::before {
+  content: '';
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.switch:checked {
+  justify-items: end;
+  background: #005bff;
+}
+
+@media (orientation: landscape) and (min-width: 24rem) {
+  .demo {
+    grid-template: 1fr / 1fr 1fr;
+    padding: 3rem clamp(1.25rem, 14.8vw, 5.25rem) 3rem clamp(1.25rem, 11.27vw, 4rem);
+  }
+}
